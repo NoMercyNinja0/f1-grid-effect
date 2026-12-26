@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the grid decide the race?</title>
+<meta name="claude:search" content="An interactive data page about Formula 1 starting grids, built on every race from 1950 to 2026. A strip of tarmac shows the 22 grid slots: pick one to see how often a car starting there wins, reaches the podium or scores points, overall and at one track. Below are charts on whether the 2026 cars changed anything, on cars sent to the back by penalties, on teammates, on tracks and on 75 seasons. Also known as a grid position or qualifying analysis.">
+<meta name="description" content="The front row wins 78% of Formula 1 races. Pick a grid slot to see what it is worth, and see whether the new 2026 cars changed it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nomercyninja0.github.io/f1-grid-effect/">
+<meta property="og:title" content="Does the grid decide the race?">
+<meta property="og:description" content="Every Formula 1 race from 1950 to 2026: what each grid slot is worth, and whether the 2026 cars changed it.">
+<meta property="og:image" content="https://nomercyninja0.github.io/f1-grid-effect/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A strip of tarmac with painted grid slots. Slot 1 shows a 53% chance of winning.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2325272b'/%3E%3Cpath d='M7 24V9h18v15' fill='none' stroke='%23f4f4ef' stroke-width='3.5'/%3E%3Crect x='11' y='19' width='10' height='4' fill='%23ffd21f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<style>
+:root{
+  /* Plan: a pit-wall page. Cool concrete paper, one strip of tarmac with painted grid slots as the control, yellow paint for the chance.
+     Type: Archivo, wide italic for headings and normal width for text. Layout: text and controls on the left, the grid strip on the right. */
+  color-scheme:light;
+  --paper:#eff0ee;--card:#fafaf8;--ink:#15171a;--soft:#525861;--line:#d2d5d2;--band:#cfd3d0;
+  --tarmac:#25272b;--paint:#f4f4ef;--yellow:#ffd21f;--asphalt-soft:#aab0b6;
+  --red:#c8102e;--blue:#257de0;--orange:#f47230;
+  --type:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --paper:#15171a;--card:#1d2024;--ink:#eceeee;--soft:#a4abb3;--line:#353a40;--band:#3d434a;--tarmac:#2b2e33;--red:#f25565;--blue:#4f9dff;--orange:#d9772b}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --paper:#15171a;--card:#1d2024;--ink:#eceeee;--soft:#a4abb3;--line:#353a40;--band:#3d434a;--tarmac:#2b2e33;--red:#f25565;--blue:#4f9dff;--orange:#d9772b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--type);font-stretch:100%;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{margin:0;font-style:italic;font-stretch:122%;font-weight:800;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}a{color:inherit;text-underline-offset:3px}b{font-weight:650}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:1120px;margin:0 auto;padding:0 20px 72px}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{padding:44px 0 26px;max-width:760px}
+h1{font-size:clamp(2.2rem,7.2vw,4rem)}
+.lede{margin-top:16px;font-size:1.14rem;color:var(--soft);max-width:60ch}
+</style>
+<header class="top">
+  <h1>Does the grid decide the race?</h1>
+  <p class="lede">Qualifying sets the order the cars start in. This page uses every Formula 1 race from 1950 to 2026 to find out how much that order is worth, and whether the new 2026 cars changed it.</p>
+</header>
+
+<style>
+.pick{display:grid;gap:18px;align-items:start;grid-template-areas:"intro" "readout" "strip" "track" "front"}
+.intro{grid-area:intro;display:grid;gap:14px}
+.intro h2{font-size:1.5rem}
+.readout{grid-area:readout}.strip{grid-area:strip}.attrack{grid-area:track}.first{grid-area:front}
+@media (max-width:859px){
+  .readout{position:sticky;top:8px;z-index:3;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+}
+@media (min-width:860px){
+  .pick{grid-template-columns:minmax(0,1fr) minmax(360px,430px);column-gap:48px;grid-template-rows:auto auto auto 1fr;
+    grid-template-areas:"intro strip" "readout strip" "track strip" "front strip"}
+}
+.hint{color:var(--soft)}
+.switch{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:3px;width:max-content;max-width:100%}
+.switch button{font:600 .98rem/1 var(--type);color:var(--ink);background:none;border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.readout{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.from{font:italic 800 clamp(1.15rem,4.6vw,1.45rem)/1.1 var(--type);font-stretch:122%}
+.chances{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 0}
+@media (min-width:860px){.readout{padding:18px 20px}.chances{margin-top:14px}}
+.chances div{border-top:3px solid var(--line);padding-top:8px}
+.chances div.on{border-top-color:var(--ink)}
+.chances dt{font-size:.9rem;color:var(--soft)}
+.chances dd{margin:0}
+.chances .big{display:block;font:800 clamp(1.7rem,6.5vw,2.5rem)/1.05 var(--type);font-stretch:112%}
+.chances .of{display:block;font-size:.84rem;color:var(--soft);margin-top:2px}
+.attrack{display:grid;gap:8px}
+.attrack label{font-weight:600}
+.attrack select{font:500 1rem/1.2 var(--type);color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:10px;padding:11px 12px;width:100%;max-width:420px}
+.record{color:var(--soft);max-width:56ch}
+.record b{color:var(--ink)}
+.strip{background:var(--tarmac);border-radius:16px;padding:0 18px 20px;color:var(--paint);position:relative}
+.strip::before{content:"";display:block;height:10px;margin:0 -18px 22px;border-radius:16px 16px 0 0;
+  background:repeating-conic-gradient(var(--paint) 0 25%,var(--tarmac) 0 50%) 0 0/10px 10px}
+.grid{list-style:none;margin:0;padding:0 0 30px;display:grid;grid-template-columns:1fr 1fr;column-gap:22px;row-gap:8px;grid-auto-rows:52px}
+.grid li:nth-child(even){translate:0 30px}
+.slot{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 8px;width:100%;height:100%;cursor:pointer;
+  border:3px solid var(--paint);border-bottom:0;border-radius:3px 3px 0 0;padding:5px 9px 7px;position:relative}
+.slot .n{font:italic 800 1.2rem/1 var(--type);font-stretch:118%}
+.slot .p{font:600 .95rem/1 var(--type);text-align:right;font-variant-numeric:tabular-nums;color:var(--asphalt-soft)}
+.slot .gauge{grid-column:1/-1;height:6px;background:rgba(255,255,255,.13);border-radius:3px;overflow:hidden;align-self:end}
+.slot .gauge i{display:block;height:100%;width:0;background:var(--yellow);border-radius:3px;transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.slot:hover{background:rgba(255,255,255,.07)}
+.slot[aria-pressed="true"]{border-color:var(--yellow);background:rgba(255,210,31,.13)}
+.slot[aria-pressed="true"] .p{color:var(--paint)}
+.slot:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.pit{margin-top:6px}
+.pit .slot{border:2px dashed var(--asphalt-soft);border-radius:6px;height:52px}
+.pit .slot[aria-pressed="true"]{border-color:var(--yellow)}
+.pit .n{font-size:1rem}
+.strip small{display:block;margin-top:14px;color:var(--asphalt-soft);font-size:.84rem;line-height:1.4}
+.first{margin-top:22px;display:grid;gap:16px;max-width:66ch}
+.first h2{font-size:clamp(1.55rem,4.6vw,2.3rem);max-width:22ch}
+#load-error{background:var(--card);border:2px solid var(--red);border-radius:12px;padding:14px 16px;margin:0 0 20px}
+</style>
+<p id="load-error" hidden>The numbers could not be loaded. Check your connection and reload the page.</p>
+<section class="pick" aria-labelledby="pick-title">
+  <div class="intro">
+    <h2 id="pick-title">Pick a grid slot</h2>
+    <p class="hint">The chances come from all <b class="num" data-fact="races_recent">352</b> races since 2010. Choose a result, then tap a slot on the grid. Points go to the first ten finishers.</p>
+    <div class="switch" role="group" aria-label="Result shown on the grid">
+      <button type="button" data-show="wins" aria-pressed="true">Win</button>
+      <button type="button" data-show="podiums" aria-pressed="false">Podium</button>
+      <button type="button" data-show="points" aria-pressed="false">Points</button>
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+      <p class="from" id="from">Pole position</p>
+      <dl class="chances">
+        <div data-row="wins" class="on"><dt>Win</dt><dd><span class="big num" id="c-wins"></span><span class="of num" id="n-wins"></span></dd></div>
+        <div data-row="podiums"><dt>Podium</dt><dd><span class="big num" id="c-podiums"></span><span class="of num" id="n-podiums"></span></dd></div>
+        <div data-row="points"><dt>Points</dt><dd><span class="big num" id="c-points"></span><span class="of num" id="n-points"></span></dd></div>
+      </dl>
+  </div>
+  <div class="attrack">
+    <label for="track">The same slot at one track</label>
+    <select id="track"></select>
+    <p class="record" id="record"></p>
+  </div>
+  <div class="strip">
+    <ol class="grid" id="grid" aria-label="Starting grid, slots 1 to 22"></ol>
+    <div class="pit" id="pit"></div>
+    <small>Today's grid has 22 slots. The bar in each slot is the chance of the result you chose.</small>
+  </div>
+  <div class="finding first">
+    <h2 id="f-front">The front row wins <span class="num" data-fact="front_row_wins">78</span>% of races</h2>
+    <p>Since 2010 the car on pole has won <b class="num" data-fact="pole_wins">53</b>% of races, and one of the two cars on the front row has won <b class="num" data-fact="front_row_wins">78</b>%. Only <b class="num" data-fact="wins_from_11_or_lower">5</b> of <span class="num" data-fact="races_recent">352</span> races were won from slot 11 or lower. Nobody has won from the pit lane, in <span class="num" data-fact="pit_starts">161</span> tries.</p>
+    <p>The same holds down the field. Take any two cars that finish a race: in <b class="num" data-fact="kept_recent">81</b>% of pairs, the one that started ahead also finishes ahead. The rest of this page uses that number, and calls it the share of pairs that <b>kept their order</b>.</p>
+  </div>
+</section>
+
+<style>
+section.finding{margin-top:76px;display:grid;gap:16px}
+.finding>h2{font-size:clamp(1.55rem,4.6vw,2.3rem);max-width:22ch}
+.finding>h3{font-size:1.22rem;margin-top:14px;max-width:34ch}
+.finding>p,.finding>ul{max-width:66ch}
+.note{color:var(--soft);font-size:.93rem}
+figure{margin:6px 0 0;max-width:820px}
+figcaption{color:var(--soft);font-size:.9rem;margin-top:10px;max-width:70ch}
+.rows{display:grid;position:relative}
+.row{display:grid;grid-template-columns:minmax(0,var(--label,15rem)) minmax(0,1fr) 3.4rem;align-items:center;gap:0 12px;padding:0 4px;min-height:38px;border-radius:6px;cursor:default}
+.row:hover,.row:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.row .label{font-size:.95rem;line-height:1.25}
+.row .label small{color:var(--soft);font-size:.82rem;white-space:nowrap}
+.row .val{font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
+.plot{position:relative;align-self:stretch;min-height:30px;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.plot.ref{background:repeating-linear-gradient(var(--ink) 0 5px,transparent 5px 9px) var(--ref) 0/2px 100% no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.plot i{position:absolute;top:50%;translate:0 -50%}
+.plot .band{height:12px;background:var(--band);border-radius:2px}
+.plot .range{height:3px;background:var(--soft);border-radius:2px;opacity:.55}
+.plot .bar{left:0;height:16px;background:var(--red);border-radius:0 4px 4px 0}
+.plot .mean{width:2px;height:18px;background:var(--soft);translate:-1px -50%}
+.plot .dot{width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid var(--paper);translate:-7px -50%}
+.plot .dot.all{background:var(--ink)}
+.axis{display:grid;grid-template-columns:minmax(0,var(--label,15rem)) minmax(0,1fr) 3.4rem;gap:0 12px;padding:2px 4px 0;color:var(--soft);font-size:.82rem}
+.axis div{position:relative;height:1.3em;grid-column:2}
+.axis span{position:absolute;translate:-50% 0;font-variant-numeric:tabular-nums}
+@media (max-width:620px){
+  .row{grid-template-columns:minmax(0,1fr) 3.4rem;padding:6px 2px 0}
+  .row .label{grid-column:1/-1}
+  .axis{grid-template-columns:minmax(0,1fr) 3.4rem}.axis div{grid-column:1}
+}
+.tip{position:absolute;z-index:5;left:0;top:0;max-width:min(300px,86vw);background:var(--ink);color:var(--paper);font-size:.86rem;line-height:1.4;padding:8px 11px;border-radius:8px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.tip[hidden]{display:none}
+details.numbers{margin-top:10px;font-size:.9rem}
+details.numbers summary{cursor:pointer;color:var(--soft);width:max-content;max-width:100%}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:4px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;color:var(--soft)}
+</style>
+
+
+<section class="finding" aria-labelledby="f-2026">
+  <h2 id="f-2026">2026 changed the cars, not the order</h2>
+  <p>The 2026 cars have no DRS. Their wings move on the straights, and a chasing car gets extra electric power. Counts of overtakes went up: one count from the timing data has about <a href="https://www.racingstatisticsf1.com/f1-overtakes">9% more per race</a> than in 2025.</p>
+  <p>The results did not follow. On all <b class="num" data-fact="measures_inside">7</b> measures below, 2026 sits inside the range of the 16 seasons before it. The winner started on the front row in <b class="num" data-fact="front_row_2026">20</b> of <span class="num" data-fact="races_2026">23</span> races.</p>
+  <figure>
+    <div class="rows" id="chart-2026" style="--label:19.5rem"></div>
+    <figcaption>Red dot: 2026. Grey band: from the lowest to the highest season of 2010 to 2025. Small line: their average.</figcaption>
+    <details class="numbers"><summary>Show the numbers</summary><div class="scroll" id="table-2026"></div></details>
+  </figure>
+  <p>A fairer test uses the <span class="num" data-fact="same_tracks">21</span> tracks that held a race both in 2026 and in 2022 to 2025. There, <b class="num" data-fact="kept_2026_same">81.6</b>% of pairs kept their order in 2026, against <span class="num" data-fact="kept_before_same">79.4</span>% before. The change is <span class="num" data-fact="kept_change" data-sign>+2.2</span> points and probably lies between <span class="num" data-fact="kept_change_low" data-sign>−1.4</span> and <span class="num" data-fact="kept_change_high" data-sign>+5.6</span>, so it may well be zero.</p>
+  <p class="note">One season is a small sample. A small change, in either direction, could still be hiding.</p>
+</section>
+
+<section class="finding" aria-labelledby="f-slot">
+  <h2 id="f-slot">Is it the slot, or the car?</h2>
+  <p>Fast cars qualify at the front, so the slot and the car are tangled together. Two tests pull them apart.</p>
+
+  <h3>Against slower cars, the slot is worth little</h3>
+  <p><b class="num" data-fact="back_cars">323</b> times since 2010, a car started at least 5 places behind its driver's usual slot, after a grid penalty or a pit-lane start, and still finished. On average it started <span class="num" data-fact="back_start">9.2</span> places back but finished only <span class="num" data-fact="back_finish">2.1</span> places behind that driver's usual result. It won back <b class="num" data-fact="won_back">77</b>% of the places it lost.</p>
+  <figure>
+    <div class="rows" id="chart-back" style="--label:12rem"></div>
+    <figcaption>Share of the lost grid places won back by the finish. Line: the range where the true value probably lies.</figcaption>
+    <details class="numbers"><summary>Show the numbers</summary><div class="scroll" id="table-back"></div></details>
+  </figure>
+  <p class="note">Teams choose where to take an engine penalty, and they prefer tracks where passing is easier. At a track like Monaco the cost is probably higher.</p>
+
+  <h3>Against an equal car, the slot is worth a lot</h3>
+  <p>Teammates drive the same car. When they start one slot apart, the one in front finishes in front in <b class="num" id="mates-one">59</b>% of races, a little better than a coin toss. The further apart they start, the more often the order holds.</p>
+  <figure>
+    <div class="rows" id="chart-mates" style="--label:12rem"></div>
+    <figcaption>How often the teammate who started ahead also finished ahead, by how far apart they started. Both finished, 2010 to 2026. Dashed line: a coin toss.</figcaption>
+    <details class="numbers"><summary>Show the numbers</summary><div class="scroll" id="table-mates"></div></details>
+  </figure>
+  <p>A penalty gives a cleaner test. Normally the teammate who qualifies ahead finishes ahead in <b class="num" data-fact="mates_usual">70</b>% of races. When a penalty makes him start behind his teammate, that falls to <b class="num" data-fact="mates_swapped">47</b>% (<span class="num" data-fact="mates_swapped_races">103</span> races, so the true value is probably between <span class="num" data-fact="mates_swapped_low">37</span>% and <span class="num" data-fact="mates_swapped_high">56</span>%).</p>
+  <p>So a fast car gets past slower ones, but an equal car is hard to pass. The front of the grid is full of cars with similar speed, and that is where the slot counts.</p>
+</section>
+
+<section class="finding" aria-labelledby="f-tracks">
+  <h2 id="f-tracks">Tracks differ less than their reputations</h2>
+  <p>Monaco does keep the most order. But one race at a track varies by about <span class="num" data-fact="race_spread">7</span> points, and the real difference between tracks is only about <b class="num" data-fact="track_spread">1.6</b> points. Each track has had about 15 races since 2010, so the order of this list is uncertain.</p>
+  <figure>
+    <div class="rows" id="chart-tracks" style="--label:19rem"></div>
+    <figcaption>Pairs of finishers that kept their order, 2010 to 2026, for tracks with at least 8 races. Line: the range where the true value probably lies. Dashed line: the average of all these races.</figcaption>
+    <details class="numbers"><summary>Show the numbers</summary><div class="scroll" id="table-tracks"></div></details>
+  </figure>
+</section>
+
+<style>
+.key[hidden]{display:none}
+.key{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 8px;padding:0;font-size:.92rem}
+.key li{display:flex;align-items:center;gap:8px}
+.key i{width:22px;height:0;border-top:3px solid}
+#chart-seasons{position:relative}
+#chart-seasons svg{display:block;width:100%;height:auto;overflow:visible}
+#chart-seasons text{font:500 12px var(--type);fill:var(--soft)}
+#chart-seasons .name{fill:var(--ink);font-size:13px}
+</style>
+<section class="finding" aria-labelledby="f-years">
+  <h2 id="f-years">The grid did not get stronger. The cars got more reliable.</h2>
+  <p>Count every starter, and the grid seems to decide more today than in the 1970s. Look only at the cars that finish, and the line is flat: about 8 pairs in 10, for 75 years. The difference is breakdowns. In the 1980s about half the cars failed to finish. Now almost nine in ten do.</p>
+  <figure>
+    <ul class="key" aria-hidden="true">
+      <li><i style="border-color:var(--red)"></i>Order kept, finishers only</li>
+      <li><i style="border-color:var(--blue)"></i>Order kept, all starters</li>
+      <li><i style="border-color:var(--orange)"></i>Cars that finished</li>
+    </ul>
+    <div id="chart-seasons"></div>
+    <figcaption>Each season's average over its races, 1950 to 2026. "All starters" counts a car that retires as behind.</figcaption>
+    <details class="numbers"><summary>Show the numbers</summary><div class="scroll" id="table-seasons"></div></details>
+  </figure>
+</section>
+
+<section class="finding" aria-labelledby="f-saturday">
+  <h2 id="f-saturday">By Saturday evening, most of Sunday is known</h2>
+  <p>A test on 2026, a season the computer had never seen. Say that the first three on the grid take the podium, and you call <b class="num" data-fact="podium_by_grid">41</b> of <span class="num" data-fact="podium_places">69</span> podium places right. A model that also knows each team's and driver's recent form calls <b class="num" data-fact="podium_by_model">42</b>. For points places it is <span class="num" data-fact="points_by_grid">177</span> against <span class="num" data-fact="points_by_model">179</span>, out of <span class="num" data-fact="points_places">230</span>.</p>
+</section>
+
+<style>
+.limits{margin:0;padding-left:1.15em;display:grid;gap:8px}
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:var(--soft);font-size:.93rem;display:grid;gap:8px;max-width:70ch}
+</style>
+<section class="finding" aria-labelledby="f-trust">
+  <h2 id="f-trust">How far can you trust it?</h2>
+  <ul class="limits">
+    <li>A link is not a cause. The two tests above try to separate the slot from the car, but they cannot do it perfectly.</li>
+    <li>The cars sent to the back are not a random sample: they are mostly fast cars, at tracks where passing is easier.</li>
+    <li>2026 is one season of <span class="num" data-fact="races_2026">23</span> races. "No change that the data can show" does not mean "no change".</li>
+    <li>The data has only where each car started and finished. It has no overtakes, weather or safety cars, so it cannot say how a result happened.</li>
+    <li>For races before 1990, two databases sometimes disagree about a grid slot, usually by one place. The parts about 2010 to 2026 do not use those races.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Made by Venu Anand A with the help of Claude, an AI from Anthropic. The method and the code are on <a href="https://github.com/NoMercyNinja0/f1-grid-effect">GitHub</a>.</p>
+  <p>Data: <a href="https://github.com/f1db/f1db">F1DB</a> v2026.23.0, licence CC BY 4.0. <span class="num" data-fact="races_all" data-thousands>1,161</span> races and <span class="num" data-fact="starts_all" data-thousands>25,492</span> starts.</p>
+  <p>This is an independent student project. It has no link with Formula 1, the FIA or any team.</p>
+</footer>
+</main>
+<div class="tip" id="tip" role="status" hidden></div>
+
+<script>
+const $ = (selector, root = document) => root.querySelector(selector);
+const el = (tag, attrs = {}, html = '') => { const node = document.createElement(tag); for (const k in attrs) node.setAttribute(k, attrs[k]); node.innerHTML = html; return node; };
+const pct = (value) => (value >= 9.95 || value === 0 ? Math.round(value) : value.toFixed(1)) + '%';
+const signed = (value) => (value < 0 ? '\u2212' : '+') + Math.abs(value);
+const SHOWN = { wins: 'Win', podiums: 'Podium', points: 'Points' };
+let data, slot = 1, show = 'wins';
+
+fetch('data.json').then((reply) => { if (!reply.ok) throw new Error(reply.status); return reply.json(); }).then(start).catch(() => { $('#load-error').hidden = false; });
+
+function start(loaded) {
+  data = loaded;
+  for (const node of document.querySelectorAll('[data-fact]')) {
+    const value = data.facts[node.dataset.fact];
+    if (value === undefined) continue;
+    node.textContent = 'sign' in node.dataset ? signed(value) : 'thousands' in node.dataset ? value.toLocaleString('en-US') : value;
+  }
+  buildGrid(); buildTracks(); drawGrid();
+  draw2026(); drawBack(); drawMates(); drawTracks(); drawSeasons();
+  new ResizeObserver(drawSeasons).observe($('#chart-seasons'));
+}
+
+/* ---------- the grid ---------- */
+function counts(which) {  // [starts, wins, podiums, points] for a slot, or for the pit lane
+  if (which === 'pit') { const f = data.facts; return [f.pit_starts, f.pit_wins, f.pit_podiums, f.pit_points]; }
+  const row = data.slots.find((item) => item.slot === which);
+  return [row.starts, row.wins, row.podiums, row.points];
+}
+const chance = (which, result) => { const c = counts(which); return 100 * c[['wins', 'podiums', 'points'].indexOf(result) + 1] / c[0]; };
+
+function buildGrid() {
+  const grid = $('#grid');
+  for (let n = 1; n <= 22; n++) {
+    const item = el('li');
+    item.append(el('button', { class: 'slot', type: 'button', 'data-slot': n, 'aria-pressed': 'false' }, `<span class="n">${n}</span><span class="p"></span><span class="gauge"><i></i></span>`));
+    grid.append(item);
+  }
+  $('#pit').append(el('button', { class: 'slot', type: 'button', 'data-slot': 'pit', 'aria-pressed': 'false' }, '<span class="n">Pit lane</span><span class="p"></span><span class="gauge"><i></i></span>'));
+  $('.strip').addEventListener('click', (event) => {
+    const button = event.target.closest('.slot');
+    if (button) { slot = button.dataset.slot === 'pit' ? 'pit' : +button.dataset.slot; drawGrid(); }
+  });
+  for (const button of document.querySelectorAll('.switch button')) button.addEventListener('click', () => { show = button.dataset.show; drawGrid(); });
+}
+
+function buildTracks() {
+  const select = $('#track');
+  const groups = [['On the 2026 calendar', data.tracks.filter((track) => track.in_2026)], ['Earlier tracks', data.tracks.filter((track) => !track.in_2026)]];
+  for (const [name, list] of groups) {
+    const group = el('optgroup', { label: name });
+    for (const track of list) group.append(el('option', { value: track.name }, track.name));
+    select.append(group);
+  }
+  select.value = data.tracks.find((track) => track.name.startsWith('Monaco')).name;
+  select.addEventListener('change', drawGrid);
+}
+
+function drawGrid() {
+  for (const button of document.querySelectorAll('.slot')) {
+    const which = button.dataset.slot === 'pit' ? 'pit' : +button.dataset.slot, value = chance(which, show);
+    button.setAttribute('aria-pressed', String(which === slot));
+    button.setAttribute('aria-label', `${which === 'pit' ? 'Pit lane' : 'Slot ' + which}: ${SHOWN[show].toLowerCase()} ${pct(value)}`);
+    $('.p', button).textContent = pct(value);
+    $('.gauge i', button).style.width = value + '%';
+  }
+  for (const button of document.querySelectorAll('.switch button')) button.setAttribute('aria-pressed', String(button.dataset.show === show));
+  for (const row of document.querySelectorAll('.chances div')) row.classList.toggle('on', row.dataset.row === show);
+  const [starts, ...got] = counts(slot);
+  $('#from').textContent = slot === 'pit' ? 'From the pit lane' : slot === 1 ? 'From pole position' : `From slot ${slot}`;
+  ['wins', 'podiums', 'points'].forEach((result, i) => {
+    $('#c-' + result).textContent = pct(100 * got[i] / starts);
+    $('#n-' + result).textContent = `${got[i]} of ${starts} starts`;
+  });
+  const track = data.tracks.find((item) => item.name === $('#track').value), here = slot === 'pit' ? null : track.slots[slot];
+  const span = track.first === track.last ? `in ${track.first}` : `from ${track.first} to ${track.last}`;
+  let text = `<b>${track.name}</b> held ${track.races} ${track.races === 1 ? 'race' : 'races'} ${span}. `;
+  if (slot === 'pit') text += 'Pit-lane starts are not counted track by track here.';
+  else if (!here) text += `No car started from slot ${slot} there.`;
+  else text += `${here[0] === 1 ? 'The one car' : `The ${here[0]} cars`} that started from slot ${slot}: <b>${here[1]}</b> ${here[1] === 1 ? 'win' : 'wins'}, <b>${here[2]}</b> ${here[2] === 1 ? 'podium' : 'podiums'} and <b>${here[3]}</b> points ${here[3] === 1 ? 'finish' : 'finishes'}.`;
+  if (track.kept) text += ` Pairs that kept their order: ${Math.round(track.kept)}% (all tracks: ${data.facts.track_average}%).`;
+  $('#record').innerHTML = text + ' With so few races, read this as a record, not as a chance.';
+}
+
+/* ---------- charts made of rows ---------- */
+const tip = $('#tip');
+function showTip(row, text) {
+  tip.textContent = text; tip.hidden = false;
+  const box = row.getBoundingClientRect(), width = tip.offsetWidth;
+  tip.style.left = Math.max(8, Math.min(box.left + box.width / 2 - width / 2, innerWidth - width - 8)) + scrollX + 'px';
+  tip.style.top = box.top + scrollY - tip.offsetHeight - 6 + 'px';
+}
+function rowChart(target, rows, { low = 0, high = 100, ticks = [0, 25, 50, 75, 100], ref } = {}) {
+  const at = (value) => 100 * (Math.min(Math.max(value, low), high) - low) / (high - low) + '%', root = $(target);
+  root.innerHTML = '';
+  for (const row of rows) {
+    let marks = '';
+    if (row.band) marks += `<i class="band" style="left:${at(row.band[0])};width:calc(${at(row.band[1])} - ${at(row.band[0])})"></i>`;
+    if (row.range) marks += `<i class="range" style="left:${at(row.range[0])};width:calc(${at(row.range[1])} - ${at(row.range[0])})"></i>`;
+    if (row.bar !== undefined) marks += `<i class="bar" style="width:${at(row.bar)}"></i>`;
+    if (row.mean !== undefined) marks += `<i class="mean" style="left:${at(row.mean)}"></i>`;
+    if (row.dot !== undefined) marks += `<i class="dot${row.all ? ' all' : ''}" style="left:${at(row.dot)}"></i>`;
+    const node = el('div', { class: 'row', tabindex: 0, role: 'img', 'aria-label': `${row.label}: ${row.tip}` },
+      `<span class="label">${row.label}${row.sub ? ` <small>${row.sub}</small>` : ''}</span><span class="plot${ref === undefined ? '' : ' ref'}"${ref === undefined ? '' : ` style="--ref:${at(ref)}"`}>${marks}</span><span class="val">${row.value}</span>`);
+    node.addEventListener('pointerenter', () => showTip(node, row.tip));
+    node.addEventListener('focus', () => showTip(node, row.tip));
+    node.addEventListener('pointerleave', () => { tip.hidden = true; });
+    node.addEventListener('blur', () => { tip.hidden = true; });
+    root.append(node);
+  }
+  root.append(el('div', { class: 'axis', 'aria-hidden': 'true' }, `<div>${ticks.map((tick) => `<span style="left:${at(tick)}">${tick}%</span>`).join('')}</div>`));
+}
+function table(target, head, rows) {
+  $(target).innerHTML = `<table><thead><tr>${head.map((cell) => `<th scope="col">${cell}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell, i) => i ? `<td>${cell}</td>` : `<th scope="row">${cell}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+const whole = (value) => Math.round(value) + '%';
+
+function draw2026() {
+  rowChart('#chart-2026', data.compare.map((row) => ({ label: row.measure, value: whole(row.y2026), band: [row.low, row.high], mean: row.average, dot: row.y2026,
+    tip: `2026: ${whole(row.y2026)}. Earlier seasons: from ${whole(row.low)} (${row.low_year}) to ${whole(row.high)} (${row.high_year}), average ${whole(row.average)}.` })));
+  table('#table-2026', ['Measure', '2026', 'Lowest, 2010 to 2025', 'Highest, 2010 to 2025', 'Average'],
+    data.compare.map((row) => [row.measure, whole(row.y2026), `${whole(row.low)} (${row.low_year})`, `${whole(row.high)} (${row.high_year})`, whole(row.average)]));
+}
+function drawBack() {
+  const name = (era) => era === '2010-26' ? 'All, 2010 to 2026' : era.replace('-', ' to 20');
+  rowChart('#chart-back', data.sent_back.map((row) => ({ label: name(row.era), sub: `${row.cars} cars`, value: row.won_back + '%', range: [row.low, row.high], dot: row.won_back, all: row.era === '2010-26',
+    tip: `${row.won_back}% of the lost places won back. Probably between ${row.low}% and ${Math.min(row.high, 100)}%. ${row.cars} cars that finished.` })));
+  table('#table-back', ['Seasons', 'Cars that finished', 'Places won back', 'Probably between'], data.sent_back.map((row) => [name(row.era), row.cars, row.won_back + '%', `${row.low}% and ${Math.min(row.high, 100)}%`]));
+}
+function drawMates() {
+  $('#mates-one').textContent = Math.round(data.teammates[0].kept);
+  rowChart('#chart-mates', data.teammates.map((row) => ({ label: row.apart, sub: `${row.pairs} pairs`, value: whole(row.kept), bar: row.kept,
+    tip: `${whole(row.kept)} of ${row.pairs} pairs of teammates finished in the order they started.` })), { ref: 50 });
+  table('#table-mates', ['Started', 'Pairs of teammates', 'The one ahead stayed ahead'], data.teammates.map((row) => [row.apart, row.pairs, whole(row.kept)]));
+}
+function drawTracks() {
+  const ranked = data.tracks.filter((track) => track.kept).sort((a, b) => b.kept - a.kept);
+  rowChart('#chart-tracks', ranked.map((track) => ({ label: track.name, sub: `${track.races} races`, value: whole(track.kept), range: [track.low, track.high], dot: track.kept,
+    tip: `${track.kept.toFixed(1)}% of pairs kept their order, probably between ${track.low.toFixed(1)}% and ${track.high.toFixed(1)}%. ${track.races} races, ${track.pole_wins} won from pole.` })),
+    { low: 65, high: 95, ticks: [65, 70, 75, 80, 85, 90, 95], ref: data.facts.track_average });
+  table('#table-tracks', ['Track', 'Races', 'Pairs that kept their order', 'Probably between', 'Won from pole'],
+    ranked.map((track) => [track.name, track.races, track.kept.toFixed(1) + '%', `${track.low.toFixed(1)}% and ${track.high.toFixed(1)}%`, track.pole_wins]));
+}
+
+/* ---------- 75 seasons ---------- */
+function drawSeasons() {
+  const root = $('#chart-seasons'), width = Math.max(300, root.clientWidth), wide = width >= 620;
+  if (root.dataset.width === String(width)) return;
+  root.dataset.width = width;
+  root.previousElementSibling.hidden = wide;
+  const height = wide ? 380 : 300, left = 40, right = wide ? 176 : 10, top = 10, bottom = 30;
+  const years = data.seasons, x = (year) => left + (year - 1950) / 76 * (width - left - right), y = (value) => top + (100 - value) / 60 * (height - top - bottom);
+  const series = [['kept', 'var(--red)', 'Order kept, finishers only'], ['kept_all', 'var(--blue)', 'Order kept, all starters'], ['finished', 'var(--orange)', 'Cars that finished']];
+  let svg = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Line chart of three shares for each season from 1950 to 2026. The numbers are in the table below.">`;
+  for (let value = 40; value <= 100; value += 10) svg += `<line x1="${left}" x2="${width - right}" y1="${y(value)}" y2="${y(value)}" stroke="var(--line)"/><text x="${left - 8}" y="${y(value) + 4}" text-anchor="end">${value}%</text>`;
+  for (let year = 1950; year <= 2020; year += wide ? 10 : 20) svg += `<text x="${x(year)}" y="${height - 8}" text-anchor="middle">${year}</text>`;
+  const ends = series.map(([key, colour, name]) => ({ colour, name, value: years[years.length - 1][key] })).sort((a, b) => b.value - a.value);
+  ends.forEach((end, i) => { end.at = y(end.value); if (i && end.at < ends[i - 1].at + 20) end.at = ends[i - 1].at + 20; });
+  for (const [key, colour] of series) svg += `<polyline fill="none" stroke="${colour}" stroke-width="2" stroke-linejoin="round" points="${years.map((season) => `${x(season.year).toFixed(1)},${y(season[key]).toFixed(1)}`).join(' ')}"/>`;
+  if (wide) for (const end of ends) svg += `<line x1="${x(2026) + 3}" x2="${x(2026) + 16}" y1="${y(end.value)}" y2="${end.at}" stroke="${end.colour}" stroke-width="1.5"/><text class="name" x="${x(2026) + 21}" y="${end.at + 4}">${end.name}</text>`;
+  svg += `<g id="cross" visibility="hidden"><line y1="${top}" y2="${height - bottom}" stroke="var(--soft)"/>${series.map(([, colour]) => `<circle r="5" fill="${colour}" stroke="var(--paper)" stroke-width="2"/>`).join('')}</g>`;
+  svg += `<rect id="hit" x="${left}" y="${top}" width="${width - left - right}" height="${height - top - bottom}" fill="transparent"/></svg>`;
+  root.innerHTML = svg;
+  const cross = $('#cross', root), hit = $('#hit', root);
+  const move = (event) => {
+    const box = hit.getBoundingClientRect(), year = Math.round(1950 + (event.clientX - box.left) / box.width * 76), season = years.find((item) => item.year === Math.min(2026, Math.max(1950, year)));
+    cross.setAttribute('visibility', 'visible');
+    cross.firstChild.setAttribute('x1', x(season.year)); cross.firstChild.setAttribute('x2', x(season.year));
+    series.forEach(([key], i) => { cross.children[i + 1].setAttribute('cx', x(season.year)); cross.children[i + 1].setAttribute('cy', y(season[key])); });
+    tip.innerHTML = `<b>${season.year}</b><br>${series.map(([key, , name]) => `${name}: ${Math.round(season[key])}%`).join('<br>')}`;
+    tip.hidden = false;
+    tip.style.left = Math.max(8, Math.min(event.clientX + 14, innerWidth - tip.offsetWidth - 8)) + scrollX + 'px';
+    tip.style.top = box.top + scrollY + 8 + 'px';
+  };
+  hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+  hit.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); tip.hidden = true; });
+  table('#table-seasons', ['Season', 'Order kept, finishers only', 'Order kept, all starters', 'Cars that finished'], years.map((season) => [season.year, whole(season.kept), whole(season.kept_all), whole(season.finished)]));
+}
+</script>
+</body>
+</html>

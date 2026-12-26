@@ -374,9 +374,9 @@
      1
     ]
    },
-   "kept": 81.7,
-   "low": 78.3,
-   "high": 84.9
+   "kept": 81.69,
+   "low": 78.34,
+   "high": 84.93
   },
   {
    "name": "Americas (Austin)",
@@ -532,9 +532,9 @@
      0
     ]
    },
-   "kept": 81.1,
+   "kept": 81.09,
    "low": 77.4,
-   "high": 84.3
+   "high": 84.28
   },
   {
    "name": "Bahrain (Sakhir)",
@@ -690,9 +690,9 @@
      0
     ]
    },
-   "kept": 78.7,
-   "low": 76.7,
-   "high": 80.7
+   "kept": 78.66,
+   "low": 76.68,
+   "high": 80.68
   },
   {
    "name": "Baku",
@@ -836,9 +836,9 @@
      0
     ]
    },
-   "kept": 78.6,
-   "low": 71.8,
-   "high": 85.4
+   "kept": 78.61,
+   "low": 71.82,
+   "high": 85.37
   },
   {
    "name": "Buddh (Greater Noida)",
@@ -1149,9 +1149,9 @@
      2
     ]
    },
-   "kept": 84.6,
-   "low": 81.8,
-   "high": 87.3
+   "kept": 84.59,
+   "low": 81.76,
+   "high": 87.28
   },
   {
    "name": "Enzo e Dino Ferrari (Imola)",
@@ -1438,9 +1438,9 @@
      0
     ]
    },
-   "kept": 80.6,
-   "low": 78.1,
-   "high": 83.1
+   "kept": 80.58,
+   "low": 78.07,
+   "high": 83.15
   },
   {
    "name": "Hermanos Rodríguez (Mexico City)",
@@ -1578,9 +1578,9 @@
      0
     ]
    },
-   "kept": 82.3,
-   "low": 78.4,
-   "high": 85.7
+   "kept": 82.32,
+   "low": 78.44,
+   "high": 85.67
   },
   {
    "name": "Hockenheimring",
@@ -1891,9 +1891,9 @@
      0
     ]
    },
-   "kept": 82.0,
-   "low": 78.8,
-   "high": 85.1
+   "kept": 81.98,
+   "low": 78.84,
+   "high": 85.08
   },
   {
    "name": "Jeddah",
@@ -2180,9 +2180,9 @@
      0
     ]
    },
-   "kept": 76.9,
-   "low": 73.0,
-   "high": 80.3
+   "kept": 76.92,
+   "low": 73.01,
+   "high": 80.29
   },
   {
    "name": "Korea (Yeongam)",
@@ -2916,9 +2916,9 @@
      1
     ]
    },
-   "kept": 82.4,
-   "low": 79.1,
-   "high": 85.1
+   "kept": 82.39,
+   "low": 79.14,
+   "high": 85.14
   },
   {
    "name": "Miami",
@@ -3211,9 +3211,9 @@
      0
     ]
    },
-   "kept": 84.7,
-   "low": 82.2,
-   "high": 87.3
+   "kept": 84.73,
+   "low": 82.24,
+   "high": 87.34
   },
   {
    "name": "Monza",
@@ -3369,9 +3369,9 @@
      0
     ]
    },
-   "kept": 81.2,
-   "low": 77.8,
-   "high": 84.6
+   "kept": 81.23,
+   "low": 77.84,
+   "high": 84.64
   },
   {
    "name": "Mugello (Scarperia e San Piero)",
@@ -4063,9 +4063,9 @@
      0
     ]
    },
-   "kept": 82.1,
-   "low": 79.2,
-   "high": 84.8
+   "kept": 82.07,
+   "low": 79.17,
+   "high": 84.77
   },
   {
    "name": "Sepang",
@@ -4222,8 +4222,8 @@
     ]
    },
    "kept": 76.9,
-   "low": 74.6,
-   "high": 79.8
+   "low": 74.62,
+   "high": 79.83
   },
   {
    "name": "Shanghai",
@@ -4379,9 +4379,9 @@
      0
     ]
    },
-   "kept": 82.9,
+   "kept": 82.92,
    "low": 80.3,
-   "high": 85.3
+   "high": 85.34
   },
   {
    "name": "Silverstone",
@@ -4537,9 +4537,9 @@
      0
     ]
    },
-   "kept": 79.6,
+   "kept": 79.56,
    "low": 76.5,
-   "high": 82.5
+   "high": 82.47
   },
   {
    "name": "Sirius (Sochi)",
@@ -4683,9 +4683,9 @@
      0
     ]
    },
-   "kept": 76.7,
-   "low": 71.8,
-   "high": 81.7
+   "kept": 76.74,
+   "low": 71.77,
+   "high": 81.73
   },
   {
    "name": "Spa-Francorchamps",
@@ -4841,9 +4841,9 @@
      1
     ]
    },
-   "kept": 79.6,
-   "low": 75.1,
-   "high": 84.3
+   "kept": 79.61,
+   "low": 75.06,
+   "high": 84.25
   },
   {
    "name": "Suzuka",
@@ -4999,9 +4999,9 @@
      0
     ]
    },
-   "kept": 83.9,
-   "low": 80.8,
-   "high": 87.0
+   "kept": 83.89,
+   "low": 80.78,
+   "high": 87.02
   },
   {
    "name": "Valencia",
@@ -5312,8 +5312,8 @@
      0
     ]
    },
-   "kept": 82.5,
-   "low": 78.7,
+   "kept": 82.52,
+   "low": 78.68,
    "high": 85.9
   },
   {
@@ -5612,103 +5612,103 @@
  "seasons": [
   {
    "year": 1950,
-   "kept": 86.3,
-   "kept_all": 62.1,
-   "finished": 46.6
+   "kept": 86.31,
+   "kept_all": 62.07,
+   "finished": 46.55
   },
   {
    "year": 1951,
-   "kept": 79.5,
-   "kept_all": 70.5,
+   "kept": 79.51,
+   "kept_all": 70.47,
    "finished": 55.8
   },
   {
    "year": 1952,
-   "kept": 86.4,
-   "kept_all": 67.9,
-   "finished": 56.0
+   "kept": 86.39,
+   "kept_all": 67.87,
+   "finished": 56.02
   },
   {
    "year": 1953,
-   "kept": 84.4,
-   "kept_all": 69.4,
-   "finished": 49.5
+   "kept": 84.38,
+   "kept_all": 69.44,
+   "finished": 49.48
   },
   {
    "year": 1954,
-   "kept": 78.5,
-   "kept_all": 59.7,
-   "finished": 47.5
+   "kept": 78.47,
+   "kept_all": 59.67,
+   "finished": 47.47
   },
   {
    "year": 1955,
-   "kept": 80.8,
-   "kept_all": 59.8,
-   "finished": 48.2
+   "kept": 80.84,
+   "kept_all": 59.76,
+   "finished": 48.25
   },
   {
    "year": 1956,
-   "kept": 74.9,
-   "kept_all": 53.1,
-   "finished": 45.5
+   "kept": 74.92,
+   "kept_all": 53.14,
+   "finished": 45.45
   },
   {
    "year": 1957,
-   "kept": 81.7,
-   "kept_all": 63.8,
-   "finished": 53.7
+   "kept": 81.75,
+   "kept_all": 63.75,
+   "finished": 53.72
   },
   {
    "year": 1958,
-   "kept": 82.6,
-   "kept_all": 63.4,
-   "finished": 52.4
+   "kept": 82.65,
+   "kept_all": 63.38,
+   "finished": 52.38
   },
   {
    "year": 1959,
-   "kept": 80.9,
-   "kept_all": 67.2,
-   "finished": 54.1
+   "kept": 80.94,
+   "kept_all": 67.16,
+   "finished": 54.11
   },
   {
    "year": 1960,
-   "kept": 74.1,
-   "kept_all": 62.0,
-   "finished": 57.6
+   "kept": 74.14,
+   "kept_all": 62.01,
+   "finished": 57.65
   },
   {
    "year": 1961,
-   "kept": 78.8,
-   "kept_all": 67.1,
-   "finished": 60.5
+   "kept": 78.76,
+   "kept_all": 67.13,
+   "finished": 60.54
   },
   {
    "year": 1962,
-   "kept": 72.3,
-   "kept_all": 62.6,
-   "finished": 61.7
+   "kept": 72.32,
+   "kept_all": 62.65,
+   "finished": 61.71
   },
   {
    "year": 1963,
-   "kept": 73.8,
-   "kept_all": 61.6,
+   "kept": 73.81,
+   "kept_all": 61.59,
    "finished": 58.0
   },
   {
    "year": 1964,
-   "kept": 73.8,
-   "kept_all": 62.4,
-   "finished": 61.3
+   "kept": 73.76,
+   "kept_all": 62.43,
+   "finished": 61.26
   },
   {
    "year": 1965,
-   "kept": 80.3,
-   "kept_all": 69.0,
-   "finished": 63.4
+   "kept": 80.26,
+   "kept_all": 68.95,
+   "finished": 63.44
   },
   {
    "year": 1966,
-   "kept": 86.0,
+   "kept": 85.96,
    "kept_all": 58.9,
    "finished": 42.6
   },
@@ -5716,426 +5716,426 @@
    "year": 1967,
    "kept": 77.7,
    "kept_all": 57.5,
-   "finished": 47.8
+   "finished": 47.76
   },
   {
    "year": 1968,
-   "kept": 69.9,
-   "kept_all": 55.8,
-   "finished": 42.9
+   "kept": 69.93,
+   "kept_all": 55.84,
+   "finished": 42.92
   },
   {
    "year": 1969,
-   "kept": 78.3,
-   "kept_all": 60.6,
-   "finished": 52.7
+   "kept": 78.26,
+   "kept_all": 60.57,
+   "finished": 52.75
   },
   {
    "year": 1970,
-   "kept": 70.0,
-   "kept_all": 57.8,
-   "finished": 51.0
+   "kept": 70.02,
+   "kept_all": 57.77,
+   "finished": 50.96
   },
   {
    "year": 1971,
-   "kept": 75.6,
-   "kept_all": 63.9,
-   "finished": 54.1
+   "kept": 75.55,
+   "kept_all": 63.93,
+   "finished": 54.12
   },
   {
    "year": 1972,
-   "kept": 74.8,
-   "kept_all": 63.6,
-   "finished": 57.6
+   "kept": 74.75,
+   "kept_all": 63.64,
+   "finished": 57.57
   },
   {
    "year": 1973,
-   "kept": 71.1,
-   "kept_all": 63.4,
-   "finished": 56.3
+   "kept": 71.06,
+   "kept_all": 63.42,
+   "finished": 56.29
   },
   {
    "year": 1974,
-   "kept": 75.6,
+   "kept": 75.58,
    "kept_all": 61.2,
-   "finished": 54.3
+   "finished": 54.29
   },
   {
    "year": 1975,
    "kept": 72.9,
-   "kept_all": 61.1,
-   "finished": 58.2
+   "kept_all": 61.06,
+   "finished": 58.16
   },
   {
    "year": 1976,
-   "kept": 80.0,
-   "kept_all": 62.1,
-   "finished": 57.4
+   "kept": 79.96,
+   "kept_all": 62.06,
+   "finished": 57.36
   },
   {
    "year": 1977,
-   "kept": 76.0,
-   "kept_all": 61.0,
-   "finished": 54.2
+   "kept": 76.04,
+   "kept_all": 61.01,
+   "finished": 54.21
   },
   {
    "year": 1978,
-   "kept": 74.1,
-   "kept_all": 59.4,
-   "finished": 54.1
+   "kept": 74.13,
+   "kept_all": 59.44,
+   "finished": 54.15
   },
   {
    "year": 1979,
-   "kept": 79.7,
-   "kept_all": 61.6,
-   "finished": 49.4
+   "kept": 79.73,
+   "kept_all": 61.57,
+   "finished": 49.44
   },
   {
    "year": 1980,
-   "kept": 74.9,
-   "kept_all": 58.9,
-   "finished": 52.1
+   "kept": 74.89,
+   "kept_all": 58.94,
+   "finished": 52.11
   },
   {
    "year": 1981,
-   "kept": 77.4,
-   "kept_all": 60.9,
-   "finished": 51.3
+   "kept": 77.39,
+   "kept_all": 60.91,
+   "finished": 51.27
   },
   {
    "year": 1982,
-   "kept": 77.8,
+   "kept": 77.82,
    "kept_all": 58.6,
-   "finished": 47.1
+   "finished": 47.07
   },
   {
    "year": 1983,
-   "kept": 72.8,
-   "kept_all": 57.3,
-   "finished": 49.7
+   "kept": 72.79,
+   "kept_all": 57.27,
+   "finished": 49.74
   },
   {
    "year": 1984,
-   "kept": 78.6,
-   "kept_all": 61.0,
-   "finished": 42.7
+   "kept": 78.63,
+   "kept_all": 60.98,
+   "finished": 42.67
   },
   {
    "year": 1985,
-   "kept": 72.4,
-   "kept_all": 61.5,
-   "finished": 46.9
+   "kept": 72.43,
+   "kept_all": 61.47,
+   "finished": 46.92
   },
   {
    "year": 1986,
-   "kept": 79.0,
-   "kept_all": 67.1,
-   "finished": 43.8
+   "kept": 78.99,
+   "kept_all": 67.08,
+   "finished": 43.78
   },
   {
    "year": 1987,
-   "kept": 80.5,
-   "kept_all": 62.1,
-   "finished": 47.1
+   "kept": 80.53,
+   "kept_all": 62.06,
+   "finished": 47.06
   },
   {
    "year": 1988,
-   "kept": 86.1,
-   "kept_all": 65.4,
-   "finished": 53.9
+   "kept": 86.07,
+   "kept_all": 65.42,
+   "finished": 53.86
   },
   {
    "year": 1989,
-   "kept": 74.5,
+   "kept": 74.48,
    "kept_all": 57.3,
-   "finished": 46.3
+   "finished": 46.27
   },
   {
    "year": 1990,
-   "kept": 80.5,
-   "kept_all": 65.9,
-   "finished": 53.2
+   "kept": 80.46,
+   "kept_all": 65.88,
+   "finished": 53.16
   },
   {
    "year": 1991,
-   "kept": 78.0,
-   "kept_all": 62.9,
-   "finished": 53.6
+   "kept": 78.05,
+   "kept_all": 62.87,
+   "finished": 53.62
   },
   {
    "year": 1992,
-   "kept": 85.1,
-   "kept_all": 61.8,
-   "finished": 51.4
+   "kept": 85.13,
+   "kept_all": 61.83,
+   "finished": 51.44
   },
   {
    "year": 1993,
    "kept": 79.8,
-   "kept_all": 63.9,
-   "finished": 54.3
+   "kept_all": 63.87,
+   "finished": 54.34
   },
   {
    "year": 1994,
-   "kept": 82.1,
-   "kept_all": 60.8,
-   "finished": 49.6
+   "kept": 82.07,
+   "kept_all": 60.81,
+   "finished": 49.64
   },
   {
    "year": 1995,
-   "kept": 86.6,
-   "kept_all": 66.1,
-   "finished": 51.5
+   "kept": 86.56,
+   "kept_all": 66.06,
+   "finished": 51.47
   },
   {
    "year": 1996,
-   "kept": 82.1,
-   "kept_all": 69.1,
-   "finished": 53.2
+   "kept": 82.13,
+   "kept_all": 69.07,
+   "finished": 53.23
   },
   {
    "year": 1997,
    "kept": 80.6,
-   "kept_all": 64.5,
-   "finished": 58.3
+   "kept_all": 64.52,
+   "finished": 58.27
   },
   {
    "year": 1998,
    "kept": 83.5,
    "kept_all": 69.3,
-   "finished": 59.2
+   "finished": 59.18
   },
   {
    "year": 1999,
-   "kept": 76.9,
-   "kept_all": 65.4,
-   "finished": 55.2
+   "kept": 76.86,
+   "kept_all": 65.41,
+   "finished": 55.17
   },
   {
    "year": 2000,
    "kept": 80.7,
-   "kept_all": 65.3,
-   "finished": 62.2
+   "kept_all": 65.34,
+   "finished": 62.16
   },
   {
    "year": 2001,
-   "kept": 83.8,
-   "kept_all": 66.5,
-   "finished": 61.0
+   "kept": 83.85,
+   "kept_all": 66.48,
+   "finished": 61.02
   },
   {
    "year": 2002,
-   "kept": 81.5,
-   "kept_all": 69.7,
-   "finished": 60.1
+   "kept": 81.46,
+   "kept_all": 69.74,
+   "finished": 60.06
   },
   {
    "year": 2003,
-   "kept": 78.9,
-   "kept_all": 67.1,
-   "finished": 67.5
+   "kept": 78.95,
+   "kept_all": 67.12,
+   "finished": 67.51
   },
   {
    "year": 2004,
-   "kept": 80.6,
-   "kept_all": 71.5,
+   "kept": 80.57,
+   "kept_all": 71.52,
    "finished": 72.5
   },
   {
    "year": 2005,
-   "kept": 75.9,
-   "kept_all": 68.5,
-   "finished": 77.8
+   "kept": 75.87,
+   "kept_all": 68.52,
+   "finished": 77.84
   },
   {
    "year": 2006,
    "kept": 79.9,
-   "kept_all": 70.1,
-   "finished": 69.2
+   "kept_all": 70.13,
+   "finished": 69.19
   },
   {
    "year": 2007,
-   "kept": 82.8,
-   "kept_all": 75.3,
-   "finished": 75.1
+   "kept": 82.77,
+   "kept_all": 75.32,
+   "finished": 75.13
   },
   {
    "year": 2008,
    "kept": 76.9,
-   "kept_all": 72.5,
-   "finished": 78.0
+   "kept_all": 72.54,
+   "finished": 77.99
   },
   {
    "year": 2009,
-   "kept": 77.8,
-   "kept_all": 72.3,
-   "finished": 82.5
+   "kept": 77.81,
+   "kept_all": 72.33,
+   "finished": 82.54
   },
   {
    "year": 2010,
-   "kept": 83.2,
-   "kept_all": 74.8,
-   "finished": 77.2
+   "kept": 83.19,
+   "kept_all": 74.82,
+   "finished": 77.16
   },
   {
    "year": 2011,
-   "kept": 84.7,
-   "kept_all": 76.5,
-   "finished": 82.7
+   "kept": 84.73,
+   "kept_all": 76.46,
+   "finished": 82.74
   },
   {
    "year": 2012,
-   "kept": 80.4,
-   "kept_all": 71.7,
-   "finished": 84.2
+   "kept": 80.37,
+   "kept_all": 71.71,
+   "finished": 84.24
   },
   {
    "year": 2013,
-   "kept": 81.5,
-   "kept_all": 76.5,
-   "finished": 87.8
+   "kept": 81.51,
+   "kept_all": 76.47,
+   "finished": 87.77
   },
   {
    "year": 2014,
-   "kept": 80.6,
-   "kept_all": 74.2,
-   "finished": 80.9
+   "kept": 80.64,
+   "kept_all": 74.25,
+   "finished": 80.94
   },
   {
    "year": 2015,
-   "kept": 82.0,
-   "kept_all": 75.2,
-   "finished": 81.9
+   "kept": 82.01,
+   "kept_all": 75.17,
+   "finished": 81.94
   },
   {
    "year": 2016,
-   "kept": 82.7,
-   "kept_all": 75.9,
-   "finished": 83.8
+   "kept": 82.73,
+   "kept_all": 75.95,
+   "finished": 83.81
   },
   {
    "year": 2017,
-   "kept": 81.6,
+   "kept": 81.64,
    "kept_all": 73.4,
-   "finished": 79.3
+   "finished": 79.29
   },
   {
    "year": 2018,
-   "kept": 81.7,
-   "kept_all": 72.9,
+   "kept": 81.74,
+   "kept_all": 72.91,
    "finished": 81.9
   },
   {
    "year": 2019,
-   "kept": 79.4,
-   "kept_all": 74.8,
-   "finished": 88.6
+   "kept": 79.44,
+   "kept_all": 74.79,
+   "finished": 88.57
   },
   {
    "year": 2020,
    "kept": 79.7,
-   "kept_all": 73.7,
-   "finished": 84.9
+   "kept_all": 73.72,
+   "finished": 84.91
   },
   {
    "year": 2021,
-   "kept": 80.9,
-   "kept_all": 76.9,
-   "finished": 89.4
+   "kept": 80.87,
+   "kept_all": 76.93,
+   "finished": 89.45
   },
   {
    "year": 2022,
    "kept": 78.5,
-   "kept_all": 70.9,
-   "finished": 85.8
+   "kept_all": 70.87,
+   "finished": 85.84
   },
   {
    "year": 2023,
    "kept": 78.1,
-   "kept_all": 73.5,
-   "finished": 89.0
+   "kept_all": 73.51,
+   "finished": 88.99
   },
   {
    "year": 2024,
-   "kept": 82.3,
-   "kept_all": 79.8,
-   "finished": 90.5
+   "kept": 82.34,
+   "kept_all": 79.79,
+   "finished": 90.55
   },
   {
    "year": 2025,
-   "kept": 79.6,
-   "kept_all": 75.6,
-   "finished": 89.1
+   "kept": 79.64,
+   "kept_all": 75.57,
+   "finished": 89.08
   },
   {
    "year": 2026,
-   "kept": 81.8,
-   "kept_all": 77.7,
+   "kept": 81.81,
+   "kept_all": 77.74,
    "finished": 83.7
   }
  ],
  "compare": [
   {
    "measure": "Pairs of finishers that kept their order",
-   "y2026": 81.8,
+   "y2026": 81.81,
    "low": 78.1,
    "low_year": 2023,
-   "high": 84.7,
+   "high": 84.73,
    "high_year": 2011,
-   "average": 81.1
+   "average": 81.07
   },
   {
    "measure": "Races won from the front row",
-   "y2026": 87.0,
-   "low": 68.2,
+   "y2026": 86.96,
+   "low": 68.18,
    "low_year": 2022,
-   "high": 94.7,
+   "high": 94.74,
    "high_year": 2015,
-   "average": 77.5
+   "average": 77.51
   },
   {
    "measure": "Races won from pole",
-   "y2026": 65.2,
+   "y2026": 65.22,
    "low": 38.1,
    "low_year": 2019,
-   "high": 66.7,
+   "high": 66.67,
    "high_year": 2025,
-   "average": 52.2
+   "average": 52.23
   },
   {
    "measure": "Podium places for the first 3 on the grid",
-   "y2026": 59.4,
-   "low": 46.7,
+   "y2026": 59.42,
+   "low": 46.67,
    "low_year": 2012,
-   "high": 76.2,
+   "high": 76.19,
    "high_year": 2019,
-   "average": 67.5
+   "average": 67.46
   },
   {
    "measure": "Points places for the first 10 on the grid",
-   "y2026": 77.0,
+   "y2026": 76.96,
    "low": 68.0,
    "low_year": 2012,
-   "high": 83.8,
+   "high": 83.75,
    "high_year": 2024,
-   "average": 75.7
+   "average": 75.68
   },
   {
    "measure": "Teammate who started ahead finished ahead",
    "y2026": 68.0,
-   "low": 58.8,
+   "low": 58.75,
    "low_year": 2016,
    "high": 77.4,
    "high_year": 2021,
-   "average": 69.2
+   "average": 69.15
   },
   {
    "measure": "Cars that finished the race",
    "y2026": 83.7,
-   "low": 77.2,
+   "low": 77.16,
    "low_year": 2010,
-   "high": 90.5,
+   "high": 90.55,
    "high_year": 2024,
-   "average": 84.8
+   "average": 84.82
   }
  ],
  "sent_back": [
