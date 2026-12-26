@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Does the grid decide the race?</title>
-<meta name="claude:search" content="An interactive data page about Formula 1 starting grids, built on every race from 1950 to 2026. A strip of tarmac shows the 22 grid slots: pick one to see how often a car starting there wins, reaches the podium or scores points, overall and at one track. Below are charts on whether the 2026 cars changed anything, on cars sent to the back by penalties, on teammates, on tracks and on 75 seasons. Also known as a grid position or qualifying analysis.">
-<meta name="description" content="The front row wins 78% of Formula 1 races. Pick a grid slot to see what it is worth, and see whether the new 2026 cars changed it.">
+<meta name="claude:search" content="An interactive data page about Formula 1 starting grids, built on every Grand Prix from 1950 to 2026. A strip of tarmac shows the 22 grid slots: pick one to see how often a car starting there wins, reaches the podium or scores points, overall and at one track. Below are charts on whether the 2026 cars changed anything, on cars sent to the back by penalties, on teammates, on tracks and on 75 seasons. Also known as a grid position or qualifying analysis.">
+<meta name="description" content="Since 2010 the front row has won 78% of Formula 1 races. Pick a grid slot to see what it is worth, and see whether the new 2026 cars changed it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nomercyninja0.github.io/f1-grid-effect/">
 <meta property="og:title" content="Does the grid decide the race?">
-<meta property="og:description" content="Every Formula 1 race from 1950 to 2026: what each grid slot is worth, and whether the 2026 cars changed it.">
+<meta property="og:description" content="Every Formula 1 Grand Prix from 1950 to 2026: what each grid slot is worth, and whether the 2026 cars changed it.">
 <meta property="og:image" content="https://nomercyninja0.github.io/f1-grid-effect/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -52,7 +52,7 @@ h1{font-size:clamp(2.2rem,7.2vw,4rem)}
 </style>
 <header class="top">
   <h1>Does the grid decide the race?</h1>
-  <p class="lede">Qualifying sets the order the cars start in. This page uses every Formula 1 race from 1950 to 2026 to find out how much that order is worth, and whether the new 2026 cars changed it.</p>
+  <p class="lede">Qualifying sets the order the cars start in. This page uses every Formula 1 Grand Prix from 1950 to 2026 to find out how much that order is worth, and whether the new 2026 cars changed it.</p>
 </header>
 
 <style>
@@ -140,8 +140,8 @@ h1{font-size:clamp(2.2rem,7.2vw,4rem)}
     <small>Today's grid has 22 slots. The bar in each slot is the chance of the result you chose.</small>
   </div>
   <div class="finding first">
-    <h2 id="f-front">The front row wins <span class="num" data-fact="front_row_wins">78</span>% of races</h2>
-    <p>Since 2010 the car on pole has won <b class="num" data-fact="pole_wins">53</b>% of races, and one of the two cars on the front row has won <b class="num" data-fact="front_row_wins">78</b>%. Only <b class="num" data-fact="wins_from_11_or_lower">5</b> of <span class="num" data-fact="races_recent">352</span> races were won from slot 11 or lower. Nobody has won from the pit lane, in <span class="num" data-fact="pit_starts">161</span> tries.</p>
+    <h2 id="f-front">Since 2010, the front row has won <span class="num" data-fact="front_row_wins">78</span>% of races</h2>
+    <p>The car on pole has won <b class="num" data-fact="pole_wins">53</b>% of races since 2010, and one of the two cars on the front row has won <b class="num" data-fact="front_row_wins">78</b>%. Only <b class="num" data-fact="wins_from_11_or_lower">5</b> of <span class="num" data-fact="races_recent">352</span> races were won from slot 11 or lower. Nobody has won from the pit lane, in <span class="num" data-fact="pit_starts">161</span> tries.</p>
     <p>The same holds down the field. Take any two cars that finish a race: in <b class="num" data-fact="kept_recent">81</b>% of pairs, the one that started ahead also finishes ahead. The rest of this page uses that number, and calls it the share of pairs that <b>kept their order</b>.</p>
   </div>
 </section>
@@ -190,50 +190,54 @@ th{font-weight:600;color:var(--soft)}
 
 
 <section class="finding" aria-labelledby="f-2026">
-  <h2 id="f-2026">2026 changed the cars, not the order</h2>
-  <p>The 2026 cars have no DRS. Their wings move on the straights, and a chasing car gets extra electric power. Counts of overtakes went up: one count from the timing data has about <a href="https://www.racingstatisticsf1.com/f1-overtakes">9% more per race</a> than in 2025.</p>
-  <p>The results did not follow. On all <b class="num" data-fact="measures_inside">7</b> measures below, 2026 sits inside the range of the 16 seasons before it. The winner started on the front row in <b class="num" data-fact="front_row_2026">20</b> of <span class="num" data-fact="races_2026">23</span> races.</p>
+  <h2 id="f-2026">2026: new cars, and no change that 23 races can show</h2>
+  <p>The 2026 cars have no DRS. Their wings move on the straights, and a chasing car gets extra electric power. Counts of overtakes went up: one unofficial count from the timing data has about <a href="https://www.racingstatisticsf1.com/f1-overtakes">9% more per race</a> than in 2025. This page has no data on overtakes, so it cannot check that.</p>
+  <p>The results look much as before. On all <b class="num" data-fact="measures_inside">7</b> measures below, 2026 sits inside the range of the 16 seasons before it. It is near the top on two of them and near the bottom on one. The winner started on the front row in <b class="num" data-fact="front_row_2026">20</b> of <span class="num" data-fact="races_2026">23</span> races.</p>
   <figure>
     <div class="rows" id="chart-2026" style="--label:19.5rem"></div>
     <figcaption>Red dot: 2026. Grey band: from the lowest to the highest season of 2010 to 2025. Small line: their average.</figcaption>
     <details class="numbers"><summary>Show the numbers</summary><div class="scroll" id="table-2026"></div></details>
   </figure>
-  <p>A fairer test uses the <span class="num" data-fact="same_tracks">21</span> tracks that held a race both in 2026 and in 2022 to 2025. There, <b class="num" data-fact="kept_2026_same">81.6</b>% of pairs kept their order in 2026, against <span class="num" data-fact="kept_before_same">79.4</span>% before. The change is <span class="num" data-fact="kept_change" data-sign>+2.2</span> points and probably lies between <span class="num" data-fact="kept_change_low" data-sign>−1.4</span> and <span class="num" data-fact="kept_change_high" data-sign>+5.6</span>, so it may well be zero.</p>
+  <p>A fairer test uses the <span class="num" data-fact="same_tracks">21</span> tracks that held a race both in 2026 and in 2022 to 2025. There, <b class="num" data-fact="kept_2026_same" data-decimal>81.6</b>% of pairs kept their order in 2026, against <span class="num" data-fact="kept_before_same" data-decimal>79.3</span>% before. The change is <span class="num" data-fact="kept_change" data-sign>+2.3</span> points and probably lies between <span class="num" data-fact="kept_change_low" data-sign>−1.4</span> and <span class="num" data-fact="kept_change_high" data-sign>+5.8</span>, so it may well be zero.</p>
+  <p>Among the cars that started in the first ten, the change is <span class="num" data-fact="front_change" data-sign>−1.4</span> points, somewhere between <span class="num" data-fact="front_change_low" data-sign>−5.8</span> and <span class="num" data-fact="front_change_high" data-sign>+3.0</span>. So for the whole field a big fall is ruled out, but a change at the front of the grid is not.</p>
   <p class="note">One season is a small sample. A small change, in either direction, could still be hiding.</p>
 </section>
 
 <section class="finding" aria-labelledby="f-slot">
   <h2 id="f-slot">Is it the slot, or the car?</h2>
-  <p>Fast cars qualify at the front, so the slot and the car are tangled together. Two tests pull them apart.</p>
+  <p>Fast cars qualify at the front, so the slot and the car are tangled together. Penalties pull them apart: they move a car back on the grid without making it any slower.</p>
 
-  <h3>Against slower cars, the slot is worth little</h3>
-  <p><b class="num" data-fact="back_cars">323</b> times since 2010, a car started at least 5 places behind its driver's usual slot, after a grid penalty or a pit-lane start, and still finished. On average it started <span class="num" data-fact="back_start">9.2</span> places back but finished only <span class="num" data-fact="back_finish">2.1</span> places behind that driver's usual result. It won back <b class="num" data-fact="won_back">77</b>% of the places it lost.</p>
+  <h3>A lost grid place costs about a quarter of a finishing place</h3>
+  <p><b class="num" data-fact="back_cars">325</b> times since 2010, a car started at least 5 places behind its driver's usual slot, after a grid penalty or a pit-lane start, and still finished. On average it started <span class="num" data-fact="back_start" data-decimal>9.2</span> places back but finished only <span class="num" data-fact="back_finish" data-decimal>2.2</span> places behind that driver's usual result. It won back <b class="num" data-fact="won_back">77</b>% of the places it lost.</p>
   <figure>
     <div class="rows" id="chart-back" style="--label:12rem"></div>
     <figcaption>Share of the lost grid places won back by the finish. Line: the range where the true value probably lies.</figcaption>
     <details class="numbers"><summary>Show the numbers</summary><div class="scroll" id="table-back"></div></details>
   </figure>
   <p class="note">Teams choose where to take an engine penalty, and they prefer tracks where passing is easier. At a track like Monaco the cost is probably higher.</p>
+  <p>That is little on average, but not at the front. The same drivers scored <span class="num" data-fact="back_points" data-decimal>3.2</span> points a race when sent back, against <span class="num" data-fact="usual_points" data-decimal>5.1</span> on their normal weekends. Drivers who usually finish in the first three won <b class="num" data-fact="front_normal_share">29</b>% of their normal races, but only <b class="num" data-fact="front_win_share">11</b>% of the races where they were sent back (<span class="num" data-fact="front_wins">6</span> of <span class="num" data-fact="front_starts">55</span>).</p>
 
-  <h3>Against an equal car, the slot is worth a lot</h3>
-  <p>Teammates drive the same car. When they start one slot apart, the one in front finishes in front in <b class="num" id="mates-one">59</b>% of races, a little better than a coin toss. The further apart they start, the more often the order holds.</p>
+  <h3>Between teammates, that is enough to swap the result</h3>
+  <p>Teammates drive the same car, and they finish close together: within two places of each other in <span class="num" data-fact="mates_within_two">51</span>% of races. When they start one slot apart, the one in front finishes in front in <b class="num" id="mates-one">58</b>% of races, a little better than a coin toss.</p>
   <figure>
     <div class="rows" id="chart-mates" style="--label:12rem"></div>
     <figcaption>How often the teammate who started ahead also finished ahead, by how far apart they started. Both finished, 2010 to 2026. Dashed line: a coin toss.</figcaption>
     <details class="numbers"><summary>Show the numbers</summary><div class="scroll" id="table-mates"></div></details>
   </figure>
-  <p>A penalty gives a cleaner test. Normally the teammate who qualifies ahead finishes ahead in <b class="num" data-fact="mates_usual">70</b>% of races. When a penalty makes him start behind his teammate, that falls to <b class="num" data-fact="mates_swapped">47</b>% (<span class="num" data-fact="mates_swapped_races">103</span> races, so the true value is probably between <span class="num" data-fact="mates_swapped_low">37</span>% and <span class="num" data-fact="mates_swapped_high">56</span>%).</p>
-  <p>So a fast car gets past slower ones, but an equal car is hard to pass. The front of the grid is full of cars with similar speed, and that is where the slot counts.</p>
+  <p>A penalty gives a cleaner test. Normally the teammate who qualifies ahead finishes ahead in <b class="num" data-fact="mates_usual">70</b>% of races. When a penalty makes him start behind his teammate, that falls to <b class="num" data-fact="mates_swapped">47</b>% (<span class="num" data-fact="mates_swapped_races">102</span> races, so the true value is probably between <span class="num" data-fact="mates_swapped_low">37</span>% and <span class="num" data-fact="mates_swapped_high">57</span>%).</p>
+  <p>That is the same small cost as above, not a bigger one. Against his teammate he lost about <span class="num" data-fact="mate_start_lost" data-decimal>6.1</span> grid places and about <span class="num" data-fact="mate_finish_lost" data-decimal>1.0</span> finishing place. One place is enough to swap two cars that finish next to each other.</p>
+  <p>So the grid order looks decisive mostly because it sorts the cars by speed. Being moved back costs little. But it is enough to decide close fights: between teammates, and for the win.</p>
 </section>
 
 <section class="finding" aria-labelledby="f-tracks">
   <h2 id="f-tracks">Tracks differ less than their reputations</h2>
-  <p>Monaco does keep the most order. But one race at a track varies by about <span class="num" data-fact="race_spread">7</span> points, and the real difference between tracks is only about <b class="num" data-fact="track_spread">1.6</b> points. Each track has had about 15 races since 2010, so the order of this list is uncertain.</p>
+  <p>Monaco, Barcelona and Suzuka are at the top of this list, but they cannot be told apart. In random re-draws of each track's races, Monaco came out on top in only <span class="num" data-fact="monaco_top">31</span>% of tries. One race at a track varies by about <span class="num" data-fact="race_spread">7</span> points, and the real difference between tracks is only about <b class="num" data-fact="track_spread" data-decimal>1.6</b> points.</p>
   <figure>
     <div class="rows" id="chart-tracks" style="--label:19rem"></div>
     <figcaption>Pairs of finishers that kept their order, 2010 to 2026, for tracks with at least 8 races. Line: the range where the true value probably lies. Dashed line: the average of all these races.</figcaption>
     <details class="numbers"><summary>Show the numbers</summary><div class="scroll" id="table-tracks"></div></details>
   </figure>
+  <p>The order also depends on how you count. Teams often take engine penalties at Spa, Austin and Monza. A car that starts far behind its usual place and then passes slower cars makes those tracks look as if they mix up the order. Leave those cars out, and Austin and Monza join Monaco at the top.</p>
 </section>
 
 <style>
@@ -247,8 +251,8 @@ th{font-weight:600;color:var(--soft)}
 #chart-seasons .name{fill:var(--ink);font-size:13px}
 </style>
 <section class="finding" aria-labelledby="f-years">
-  <h2 id="f-years">The grid did not get stronger. The cars got more reliable.</h2>
-  <p>Count every starter, and the grid seems to decide more today than in the 1970s. Look only at the cars that finish, and the line is flat: about 8 pairs in 10, for 75 years. The difference is breakdowns. In the 1980s about half the cars failed to finish. Now almost nine in ten do.</p>
+  <h2 id="f-years">The grid counts for more today, mostly because cars stopped breaking down</h2>
+  <p>Count every starter, and the start order holds far more often today: in <b class="num" data-fact="kept_all_now">75</b>% of pairs since 2010, against <span class="num" data-fact="kept_all_then">61</span>% in the 1960s to 1980s. Look only at the cars that finish, and the rise is much smaller: from <span class="num" data-fact="kept_then">76</span>% to <span class="num" data-fact="kept_recent">81</span>%. Most of the difference is breakdowns. In the 1980s about half the cars failed to finish. In the 2020s almost nine in ten do.</p>
   <figure>
     <ul class="key" aria-hidden="true">
       <li><i style="border-color:var(--red)"></i>Order kept, finishers only</li>
@@ -262,8 +266,9 @@ th{font-weight:600;color:var(--soft)}
 </section>
 
 <section class="finding" aria-labelledby="f-saturday">
-  <h2 id="f-saturday">By Saturday evening, most of Sunday is known</h2>
-  <p>A test on 2026, a season the computer had never seen. Say that the first three on the grid take the podium, and you call <b class="num" data-fact="podium_by_grid">41</b> of <span class="num" data-fact="podium_places">69</span> podium places right. A model that also knows each team's and driver's recent form calls <b class="num" data-fact="podium_by_model">42</b>. For points places it is <span class="num" data-fact="points_by_grid">177</span> against <span class="num" data-fact="points_by_model">179</span>, out of <span class="num" data-fact="points_places">230</span>.</p>
+  <h2 id="f-saturday">Recent form adds almost nothing to the grid</h2>
+  <p>A test on 2026, a season the computer had never seen. Pick three cars at random for each podium, and you get about <span class="num" data-fact="podium_by_luck">10</span> of the <span class="num" data-fact="podium_places">69</span> podium places right. Say that the first three on the grid take the podium, and you get <b class="num" data-fact="podium_by_grid">41</b>. A model that also knows each team's and driver's recent form gets <b class="num" data-fact="podium_by_model">42</b>. For points places it is <span class="num" data-fact="points_by_luck">107</span> by luck, <span class="num" data-fact="points_by_grid">177</span> from the grid and <span class="num" data-fact="points_by_model">179</span> with form, out of <span class="num" data-fact="points_places">230</span>.</p>
+  <p>The grid is still far from the whole story: 4 of every 10 podium places went to a car that started outside the first three.</p>
 </section>
 
 <style>
@@ -273,11 +278,12 @@ footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:v
 <section class="finding" aria-labelledby="f-trust">
   <h2 id="f-trust">How far can you trust it?</h2>
   <ul class="limits">
-    <li>A link is not a cause. The two tests above try to separate the slot from the car, but they cannot do it perfectly.</li>
-    <li>The cars sent to the back are not a random sample: they are mostly fast cars, at tracks where passing is easier.</li>
+    <li>A link is not a cause. Penalties help to separate the slot from the car, but not perfectly: a driver who qualifies ahead may simply be having a better weekend.</li>
+    <li>The cars sent to the back are not a random sample: teams take engine penalties at tracks where passing is easier. Some of the places they win back also come from cars ahead that retire.</li>
     <li>2026 is one season of <span class="num" data-fact="races_2026">23</span> races. "No change that the data can show" does not mean "no change".</li>
     <li>The data has only where each car started and finished. It has no overtakes, weather or safety cars, so it cannot say how a result happened.</li>
-    <li>For races before 1990, two databases sometimes disagree about a grid slot, usually by one place. The parts about 2010 to 2026 do not use those races.</li>
+    <li>Rain stopped the 2021 Belgian Grand Prix before a single racing lap, so it finished almost in grid order. It is counted here.</li>
+    <li>For races before 1990, two databases sometimes disagree about a grid slot. The parts about 2010 to 2026 do not use those races.</li>
   </ul>
 </section>
 
@@ -293,7 +299,7 @@ footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:v
 const $ = (selector, root = document) => root.querySelector(selector);
 const el = (tag, attrs = {}, html = '') => { const node = document.createElement(tag); for (const k in attrs) node.setAttribute(k, attrs[k]); node.innerHTML = html; return node; };
 const pct = (value) => (value >= 9.95 || value === 0 ? Math.round(value) : value.toFixed(1)) + '%';
-const signed = (value) => (value < 0 ? '\u2212' : '+') + Math.abs(value);
+const signed = (value) => (value < 0 ? '\u2212' : '+') + Math.abs(value).toFixed(1);
 const SHOWN = { wins: 'Win', podiums: 'Podium', points: 'Points' };
 let data, slot = 1, show = 'wins';
 
@@ -304,7 +310,7 @@ function start(loaded) {
   for (const node of document.querySelectorAll('[data-fact]')) {
     const value = data.facts[node.dataset.fact];
     if (value === undefined) continue;
-    node.textContent = 'sign' in node.dataset ? signed(value) : 'thousands' in node.dataset ? value.toLocaleString('en-US') : value;
+    node.textContent = 'sign' in node.dataset ? signed(value) : 'thousands' in node.dataset ? value.toLocaleString('en-US') : 'decimal' in node.dataset ? value.toFixed(1) : value;
   }
   buildGrid(); buildTracks(); drawGrid();
   draw2026(); drawBack(); drawMates(); drawTracks(); drawSeasons();
@@ -407,9 +413,9 @@ const whole = (value) => Math.round(value) + '%';
 
 function draw2026() {
   rowChart('#chart-2026', data.compare.map((row) => ({ label: row.measure, value: whole(row.y2026), band: [row.low, row.high], mean: row.average, dot: row.y2026,
-    tip: `2026: ${whole(row.y2026)}. Earlier seasons: from ${whole(row.low)} (${row.low_year}) to ${whole(row.high)} (${row.high_year}), average ${whole(row.average)}.` })));
-  table('#table-2026', ['Measure', '2026', 'Lowest, 2010 to 2025', 'Highest, 2010 to 2025', 'Average'],
-    data.compare.map((row) => [row.measure, whole(row.y2026), `${whole(row.low)} (${row.low_year})`, `${whole(row.high)} (${row.high_year})`, whole(row.average)]));
+    tip: `2026: ${whole(row.y2026)}. Earlier seasons: from ${whole(row.low)} (${row.low_year}) to ${whole(row.high)} (${row.high_year}), average ${whole(row.average)}. Counted from the highest, 2026 is number ${row.number} of 17.` })));
+  table('#table-2026', ['Measure', '2026', 'Lowest, 2010 to 2025', 'Highest, 2010 to 2025', 'Average', '2026 is number … of 17'],
+    data.compare.map((row) => [row.measure, whole(row.y2026), `${whole(row.low)} (${row.low_year})`, `${whole(row.high)} (${row.high_year})`, whole(row.average), row.number]));
 }
 function drawBack() {
   const name = (era) => era === '2010-26' ? 'All, 2010 to 2026' : era.replace('-', ' to 20');
