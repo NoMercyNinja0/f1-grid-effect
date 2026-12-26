@@ -42,15 +42,23 @@ def build(source):
         if not results:
             continue  # a race that has not been run yet
         race = read(os.path.join(folder, "race.yml"))
-        grid_file = {row["driverId"]: row for row in read(os.path.join(folder, "starting-grid-positions.yml")) or []}
+        grid_rows = read(os.path.join(folder, "starting-grid-positions.yml")) or []
+        grid_file = {row["driverId"]: row for row in grid_rows}
+        listed = {row["driverId"]: number for number, row in enumerate(grid_rows)}  # the order of the official starting grid
         qualifying = {row["driverId"]: row["position"] for row in read(os.path.join(folder, "qualifying-results.yml")) or []
                       if isinstance(row["position"], int)}
 
         # A starter has a place on the grid (or the pit lane) and took the start.
         # When two drivers shared one car (1950s), only the driver who started it has a grid place, so the car counts once.
         starters = [row for row in results if row["gridPosition"] is not None and row["position"] not in NOT_STARTED]
-        on_grid = sorted(starters, key=lambda row: (row["gridPosition"] == "PL", row["gridPosition"] if row["gridPosition"] != "PL" else 0))
-        grid_order = {id(row): place for place, row in enumerate(on_grid, start=1)}  # pit-lane starters come after the last grid slot
+
+        def start_rank(row):
+            """Grid slots in order, then the pit-lane starters. Several pit-lane starters keep the order of the official grid, never the order they finished in."""
+            if row["gridPosition"] != "PL":
+                return (0, row["gridPosition"], 0, "")
+            return (1, listed.get(row["driverId"], len(grid_rows)), qualifying.get(row["driverId"], 99), row["driverId"])
+
+        grid_order = {id(row): place for place, row in enumerate(sorted(starters, key=start_rank), start=1)}
 
         for finish_order, row in enumerate(starters, start=1):  # the file is in the official finishing order
             pit_lane = row["gridPosition"] == "PL"
